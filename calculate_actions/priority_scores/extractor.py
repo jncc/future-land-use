@@ -136,9 +136,10 @@ def extractPriorityScoresForInputPolygons(polygonSource: Path, priorityLayers: d
     """Calculate the priority scores for the input polygon, using the provided priority layers
 
     Args:
-        polygonSource (Path): A path to a WKT file containing the input polygon
+        polygonSource (Path): A path to a parquet or GeoPandas compatible GIS file containing the input polygons
         priorityLayers (dict[str, PriorityLayer]): A dictionary containing the priority layers to use in the calculation
-        polygonIdColumn (str): A string representing the name of the oclumn containing the polygon ID
+        polygonIdColumn (str): The name of the column containing the unique identifier for each input polygon
+
     Returns:
         pd.DataFrame: A DataFrame containing the priority scores for the input polygon
     """
