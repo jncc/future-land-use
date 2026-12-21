@@ -118,7 +118,7 @@ class PriorityRasterLayer(RasterLayer, PriorityLayer):
     classes for functionality and prototyping.
     """
 
-    def __init__(self, name: str, friendlyName: str, path: Path, stat: str = "max"):
+    def __init__(self, name: str, friendlyName: str, path: Path): #, stat: str = "max"):
         """Initialises the RasterLayer and PriorityLayer superclasses with the supplied
         values
 
@@ -131,7 +131,7 @@ class PriorityRasterLayer(RasterLayer, PriorityLayer):
         """
         RasterLayer.__init__(self, name, friendlyName, path)
         PriorityLayer.__init__(self)
-
+        """
         valid_stats = ["count","min","max","mean","sum","std","median","majority","minority","unique","range"]
 
         if stat not in valid_stats:
@@ -141,7 +141,7 @@ class PriorityRasterLayer(RasterLayer, PriorityLayer):
             )
 
         self.stat = stat
-        
+        """
 
     def extractScore(self, polygon: Polygon) -> np.floating:
         """Calculates the score for this layer interescted with the input Polygon, takes the maximum
@@ -157,11 +157,18 @@ class PriorityRasterLayer(RasterLayer, PriorityLayer):
         stats = zonal_stats(
             polygon,
             str(self.path),
-            stats=[self.stat],
+            stats=["max"],
+            #stats=[self.stat],
         )
 
+        """
         if stats and stats[0] and self.stat in stats[0] and stats[0][self.stat] is not None:
             return np.float64(stats[0][self.stat])
+        else:
+            return np.float64(np.nan)
+        """
+        if stats and stats[0] and 'max' in stats[0] and stats[0]['max'] is not None:
+            return np.float64(stats[0]['max'])
         else:
             return np.float64(np.nan)
 
@@ -208,7 +215,7 @@ def processPriorityLayers(priorityLayersConfig: dict[str, dict[str, str]]) -> di
             priorityLayers[layer] = PriorityRasterLayer(
                 layer, 
                 priorityLayersConfig[layer]['layer_name'],
-                Path(priorityLayersConfig[layer]['filepath']),
+                Path(priorityLayersConfig[layer]['filepath'])#,
                 #priorityLayersConfig[layer]['stat']
             )                
 
