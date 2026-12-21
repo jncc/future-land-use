@@ -27,6 +27,7 @@ def main(polygonPath: str,
          priorityScoreFilename: str,
          overwritePriorityScores: bool,
          overridePriorityScorePath: str,
+         rasterStat: str,
          usePrecalculatedWeightedPriorityScores: bool,
          weightedPriorityScoreFilename: str,
          overwriteWeightedPriorityScores: bool,
@@ -55,6 +56,7 @@ def main(polygonPath: str,
         priorityScoreFilename (str): Filename for priority scores CSV file, this file will be written to / read from the output path directory
         overwritePriorityScores (bool): Overwrite priority scores file if it already exists
         overridePriorityScorePath (str): Override full path for priority scores file as CSV, None if not used
+        rasterStat (str): The statistic to calculate in zonal stats for a raster layer. Defaults to max
         usePrecalculatedWeightedPriorityScores (bool): If true use the precalculated weighted priority scores CSV file in the output path directory
         weightedPriorityScoreFilename (str): Filename for weighted priority scores CSV file, this file will be written to / read from the output path directory
         overwriteWeightedPriorityScores (bool): Overwrites weighted priority scores file if it already exists
@@ -69,6 +71,7 @@ def main(polygonPath: str,
         overrideMcdaPath (str): Override full path for MCDA file as CSV, None if not used
         outputPath (str): Base output path to store results in
         runName (str): Optional run name to append to output file pre suffix and to create a subdirectory in the output path
+
 
     Raises:
         FileExistsError: Raised if a file exists and has not been set to be overwritten
@@ -139,7 +142,7 @@ def main(polygonPath: str,
                     raise FileExistsError(f'Output path {finalPriorityScorePath} already exists, use --overwrite-priority-scores to overwrite')
             
             priorityLayers: dict[str, PriorityLayer] = {}
-            priorityLayers = processPriorityLayers(config['priority_layers'])
+            priorityLayers = processPriorityLayers(config['priority_layers'], rasterStat)
             logging.info(f'Found {len(priorityLayers)} priority layers in the config file')
             
             logging.info('Calculate priority scores')
@@ -219,9 +222,10 @@ if __name__ == '__main__':
     parser.add_argument('--priority-score-filename', type=str, required=False, help='Filename for priority scores table as CSV for this run', default='priority_scores.csv')
     parser.add_argument('--overwrite-priority-scores', required=False, help='Overwrite existing priority scores table if it exists', default=False, action=argparse.BooleanOptionalAction)
     parser.add_argument('--override-priority-score-path', type=str, required=False, help='Full path to an optional file for priority scores as CSV', default=None)
+    parser.add_argument('--raster-stat', type=str, required=False, help='The statistic to calculate in zonal stats for a raster layer. Defaults to max', default='max')
     parser.add_argument('--use-precalculated-weighted-priority-scores', required=False, help='Use precalculated weighted priority scores table as a CSV', default=False, action=argparse.BooleanOptionalAction)
-    parser.add_argument('--weighted-priority-score-filename', type=str, required=False, help='Filename for weighted prioirity scores table as CSV for this run', default='weighted_priority_scores.csv')
-    parser.add_argument('--overwrite-weighted-priority-scores', required=False, help='Overwrite existing weigthed prioirity scores table if it exists', default=False, action=argparse.BooleanOptionalAction)
+    parser.add_argument('--weighted-priority-score-filename', type=str, required=False, help='Filename for weighted priority scores table as CSV for this run', default='weighted_priority_scores.csv')
+    parser.add_argument('--overwrite-weighted-priority-scores', required=False, help='Overwrite existing weigthed priority scores table if it exists', default=False, action=argparse.BooleanOptionalAction)
     parser.add_argument('--override-weighted-priority-score-path', type=str, required=False, help='Full path to an optional file for weighted priority scores as CSV', default=None)
     parser.add_argument('--active-services-matrix-filename', type=str, required=False, help='Filename for active services matrix as CSV for this run, if blank dont write', default='active_services.csv')
     parser.add_argument('--write-active-services-matrix', required=False, help='Whether to write the active services matrix to a CSV file', default=False, action=argparse.BooleanOptionalAction)
@@ -241,11 +245,12 @@ if __name__ == '__main__':
         args.polygon_id_column, 
         args.layer_config, 
         args.weightings_config,
-        args.qeia_matrix,
-        args.use_precalculated_priority_scores, 
+        args.qeia_matrix, 
+        args.use_precalculated_priority_scores,
         args.priority_score_filename, 
         args.overwrite_priority_scores, 
         args.override_priority_score_path,
+        args.raster_stat,
         args.use_precalculated_weighted_priority_scores, 
         args.weighted_priority_score_filename, 
         args.overwrite_weighted_priority_scores, 
