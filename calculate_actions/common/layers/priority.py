@@ -118,7 +118,7 @@ class PriorityRasterLayer(RasterLayer, PriorityLayer):
     classes for functionality and prototyping.
     """
 
-    def __init__(self, name: str, friendlyName: str, path: Path): #, stat: str = "max"):
+    def __init__(self, name: str, friendlyName: str, path: Path, stat: str = "max"):
         """Initialises the RasterLayer and PriorityLayer superclasses with the supplied
         values
 
@@ -131,7 +131,7 @@ class PriorityRasterLayer(RasterLayer, PriorityLayer):
         """
         RasterLayer.__init__(self, name, friendlyName, path)
         PriorityLayer.__init__(self)
-        """
+        
         valid_stats = ["count","min","max","mean","sum","std","median","majority","minority","unique","range"]
 
         if stat not in valid_stats:
@@ -141,7 +141,7 @@ class PriorityRasterLayer(RasterLayer, PriorityLayer):
             )
 
         self.stat = stat
-        """
+        
 
     def extractScore(self, polygon: Polygon) -> np.floating:
         """Calculates the score for this layer interescted with the input Polygon, takes the maximum
@@ -215,8 +215,8 @@ def processPriorityLayers(priorityLayersConfig: dict[str, dict[str, str]]) -> di
             priorityLayers[layer] = PriorityRasterLayer(
                 layer, 
                 priorityLayersConfig[layer]['layer_name'],
-                Path(priorityLayersConfig[layer]['filepath'])#,
-                #priorityLayersConfig[layer]['stat']
+                Path(priorityLayersConfig[layer]['filepath']),
+                priorityLayersConfig[layer]['stat']
             )                
 
     return priorityLayers
