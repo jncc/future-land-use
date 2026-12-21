@@ -216,6 +216,7 @@ This will output a CSV with the MCDA output to `mcda.csv` as well as intermediat
          - `--priority-score-filename {filename}` - [**Optional**] Filename pattern to store output priority score CSV file under [Default: `priority_scores.csv`]
          - `--overwrite-priority-scores / --no-overwrite-priority-scores` - [**Optional**] Overwrite priority score output file if it already exists [Default: False]
          - `--override-priority-score-path {path}` - [**Optional**] Path to override the priority score CSV file to use for writing to / reading from if using precalculated priority scores [Default: None]
+         - `--raster-stat {str}` - [**Optional**] The statistic to calculate in zonal stats for raster layers. Valid statistics are: "count","min","max","mean","sum","std","median","majority","minority","unique","range" [Default: max]
      - Weighted priority scores:
         - `--use-precalculated-weighted-priority-scores / --no-use-precalculated-weighted-priority-scores` - [**Optional**] Use precalculated weighted priority scores, uses the existing filename for this run or the override file if specified [Default: False]
         - `--weighted-priority-score-filename {filename}` - [**Optional**] Filename pattern to store calculated weighted priority scores out to as CSV [Default: `weighted_priority_scores.csv`]

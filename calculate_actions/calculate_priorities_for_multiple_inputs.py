@@ -21,6 +21,7 @@ def main(polygonPath: str,
          priorityScoreFilename: str,
          overwritePriorityScores: bool,
          overridePriorityScorePath: str,
+         rasterStat: str,
          outputPath: str,
          runName: str):
     '''Process a set of input polygons by extracting values from a series of 'priority' layers that overlap the input polygons.
@@ -35,6 +36,7 @@ def main(polygonPath: str,
         priorityScoreFilename (str): Filename for priority scores CSV file, this file will be written to / read from the output path directory
         overwritePriorityScores (bool): Overwrite priority scores file if it already exists
         overridePriorityScorePath (str): Override full path for priority scores file as CSV, None if not used
+        rasterStat (str): The statistic to calculate in zonal stats for a raster layer. Defaults to max
         outputPath (str): Base output path to store results in
         runName (str): Optional run name to append to output file pre suffix and to create a subdirectory in the output path
 
@@ -73,7 +75,7 @@ def main(polygonPath: str,
             raise FileExistsError(f'Output path {finalPriorityScorePath} already exists')
     
     priorityLayers: dict[str, PriorityLayer] = {}
-    priorityLayers = processPriorityLayers(config['priority_layers'])
+    priorityLayers = processPriorityLayers(config['priority_layers'], rasterStat)
     logging.info(f'Found {len(priorityLayers)} priority layers in the config file')
     
     logging.info('Calculate priority scores')
@@ -99,6 +101,7 @@ if __name__ == '__main__':
     parser.add_argument('--priority-score-filename', type=str, required=False, help='Filename for priority scores table as CSV for this run', default='priority_scores.csv')
     parser.add_argument('--overwrite-priority-scores', required=False, help='Overwrite existing priority scores table if it exists', default=False, action=argparse.BooleanOptionalAction)
     parser.add_argument('--override-priority-score-path', type=str, required=False, help='Full path to an optional file for priority scores as CSV', default=None)
+    parser.add_argument('--raster-stat', type=str, required=False, help='The statistic to calculate in zonal stats for a raster layer. Defaults to max', default='max')
     parser.add_argument('--output-path', type=str, required=True, help='Base output path to store results in')
     parser.add_argument('--run-name', type=str, required=False, help='Optional run name to append to output file pre suffix', default=None)
 
@@ -112,6 +115,7 @@ if __name__ == '__main__':
         args.priority_score_filename, 
         args.overwrite_priority_scores, 
         args.override_priority_score_path,
+        args.raster_stat,
         args.output_path,
         args.run_name
     )
