@@ -41,7 +41,7 @@ class PriorityVectorLayer(VectorLayer, PriorityLayer):
 
         Args:
             name (str): A computer friendly name for this layer
-            friendlyName (str): A human friendly anme for this layer
+            friendlyName (str): A human friendly name for this layer
             path (Path): The fully path to the vector layer file
             columnName (str, optional): The score column to use from the vector layer. Defaults to 'Priority_normalised'.
         """
@@ -157,20 +157,14 @@ class PriorityRasterLayer(RasterLayer, PriorityLayer):
         stats = zonal_stats(
             polygon,
             str(self.path),
-            stats=["max"],
-            #stats=[self.stat],
+            stats=[self.stat],
         )
 
-        """
         if stats and stats[0] and self.stat in stats[0] and stats[0][self.stat] is not None:
             return np.float64(stats[0][self.stat])
         else:
             return np.float64(np.nan)
-        """
-        if stats and stats[0] and 'max' in stats[0] and stats[0]['max'] is not None:
-            return np.float64(stats[0]['max'])
-        else:
-            return np.float64(np.nan)
+
 
 
 def processPriorityLayers(priorityLayersConfig: dict[str, dict[str, str]]) -> dict[str, PriorityLayer]:
@@ -216,7 +210,7 @@ def processPriorityLayers(priorityLayersConfig: dict[str, dict[str, str]]) -> di
                 layer, 
                 priorityLayersConfig[layer]['layer_name'],
                 Path(priorityLayersConfig[layer]['filepath']),
-                priorityLayersConfig[layer]['stat']
+                "max"
             )                
 
     return priorityLayers
