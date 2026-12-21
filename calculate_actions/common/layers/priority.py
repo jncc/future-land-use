@@ -167,7 +167,7 @@ class PriorityRasterLayer(RasterLayer, PriorityLayer):
 
 
 
-def processPriorityLayers(priorityLayersConfig: dict[str, dict[str, str]]) -> dict[str, PriorityLayer]:
+def processPriorityLayers(priorityLayersConfig: dict[str, dict[str, str]], rasterStat: str) -> dict[str, PriorityLayer]:
     """Process and open a list of priority layers, as vector or raster layers as appropriate,
     inputs should be of the form;
     {
@@ -210,7 +210,7 @@ def processPriorityLayers(priorityLayersConfig: dict[str, dict[str, str]]) -> di
                 layer, 
                 priorityLayersConfig[layer]['layer_name'],
                 Path(priorityLayersConfig[layer]['filepath']),
-                "mean"
+                rasterStat
             )                
 
     return priorityLayers

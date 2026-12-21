@@ -139,7 +139,7 @@ def main(polygonPath: str,
                     raise FileExistsError(f'Output path {finalPriorityScorePath} already exists, use --overwrite-priority-scores to overwrite')
             
             priorityLayers: dict[str, PriorityLayer] = {}
-            priorityLayers = processPriorityLayers(config['priority_layers'])
+            priorityLayers = processPriorityLayers(config['priority_layers'], "max")
             logging.info(f'Found {len(priorityLayers)} priority layers in the config file')
             
             logging.info('Calculate priority scores')
