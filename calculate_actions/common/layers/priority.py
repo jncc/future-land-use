@@ -210,7 +210,7 @@ def processPriorityLayers(priorityLayersConfig: dict[str, dict[str, str]]) -> di
                 layer, 
                 priorityLayersConfig[layer]['layer_name'],
                 Path(priorityLayersConfig[layer]['filepath']),
-                "max"
+                "mean"
             )                
 
     return priorityLayers
